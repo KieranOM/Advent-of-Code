@@ -97,11 +97,11 @@ public class Solution : SolutionBase
         }
     }
 
-    private static int FindMidpointNode(BiDictionary<int, Vector2I> nodeToCoordinate)
+    private static int FindMidpointNode(BiDictionary<int, Vector2I> nodes)
     {
-        var size = (int)Math.Sqrt(nodeToCoordinate.Count);
+        var size = (int)Math.Sqrt(nodes.Count);
         var midpoint = Vector2I.One * (size / 2);
-        return nodeToCoordinate.GetByValue(midpoint);
+        return nodes.GetByValue(midpoint);
     }
 
     private static Transformation AlignGrid(BiDictionary<int, Vector2I> nodes,
