@@ -1,4 +1,6 @@
-﻿namespace AoC.Y2025.D10;
+﻿using AoC.Toolkit.Numerics;
+
+namespace AoC.Toolkit.Algorithms;
 
 public static class GaussianElimination
 {
@@ -47,10 +49,7 @@ public static class GaussianElimination
 
     private static void SwapRows(Matrix matrix, int row1, int row2)
     {
-        for (var c = 0; c < matrix.Columns; c++)
-        {
-            (matrix[row1, c], matrix[row2, c]) = (matrix[row2, c], matrix[row1, c]);
-        }
+        matrix.SwapRows(row1, row2);
     }
 
     private static void NormaliseRowByColumn(Matrix matrix, int row, int column)
@@ -74,35 +73,5 @@ public static class GaussianElimination
                 matrix[r, c] -= factor * matrix[row, c];
             }
         }
-    }
-
-    public static bool TryValidateAssignments(Matrix matrix, List<int> dependents, List<int> independents,
-        int[] assignments, out int total)
-    {
-        total = assignments.Sum();
-
-        for (var row = 0; row < dependents.Count; row++)
-        {
-            var sum = matrix[row, matrix.Columns - 1];
-            for (var i = 0; i < independents.Count; i++)
-            {
-                sum -= matrix[row, independents[i]] * assignments[i];
-            }
-
-            if (sum.IsNegative())
-            {
-                return false;
-            }
-
-            if (sum.IsWhole() == false)
-            {
-                return false;
-            }
-
-            sum = sum.Simplified();
-            total += sum.Numerator;
-        }
-
-        return true;
     }
 }

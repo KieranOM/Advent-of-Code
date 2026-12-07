@@ -1,4 +1,7 @@
-﻿namespace AoC.Y2025.D10;
+﻿using AoC.Toolkit.Algorithms;
+using AoC.Toolkit.Numerics;
+
+namespace AoC.Y2025.D10;
 
 public class Solution : SolutionBase
 {
@@ -101,8 +104,7 @@ public class Solution : SolutionBase
     {
         if (index == independents.Count)
         {
-            if (GaussianElimination.TryValidateAssignments(matrix, dependents, independents, assignments,
-                    out var total))
+            if (TryValidateIntegerAssignments(matrix, dependents, independents, assignments, out var total))
             {
                 min = Math.Min(min, total);
             }
@@ -119,5 +121,38 @@ public class Solution : SolutionBase
             assignments[index] = assignment;
             SearchIndependents(matrix, domains, dependents, independents, index + 1, assignments, ref min, next);
         }
+    }
+
+    private static bool TryValidateIntegerAssignments(Matrix matrix,
+        List<int> dependents,
+        List<int> independents,
+        int[] assignments,
+        out int total)
+    {
+        total = assignments.Sum();
+
+        for (var row = 0; row < dependents.Count; row++)
+        {
+            var sum = matrix[row, matrix.Columns - 1];
+            for (var i = 0; i < independents.Count; i++)
+            {
+                sum -= matrix[row, independents[i]] * assignments[i];
+            }
+
+            if (sum.IsNegative())
+            {
+                return false;
+            }
+
+            if (sum.IsWhole() == false)
+            {
+                return false;
+            }
+
+            sum = sum.Simplified();
+            total += sum.Numerator;
+        }
+
+        return true;
     }
 }
