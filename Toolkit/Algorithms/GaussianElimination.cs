@@ -54,10 +54,13 @@ public static class GaussianElimination
 
     private static void NormaliseRowByColumn(Matrix matrix, int row, int column)
     {
-        var value = matrix[row, column];
-        for (var c = 0; c < matrix.Columns; c++)
+        var factor = matrix[row, column];
+
+        matrix[row, column] = Fraction.One;
+
+        for (var c = column + 1; c < matrix.Columns; c++)
         {
-            matrix[row, c] /= value;
+            matrix[row, c] /= factor;
         }
     }
 
@@ -68,7 +71,11 @@ public static class GaussianElimination
             if (r == row) continue;
 
             var factor = matrix[r, column];
-            for (var c = 0; c < matrix.Columns; c++)
+            if (factor.IsZero()) continue;
+
+            matrix[r, column] = Fraction.Zero;
+
+            for (var c = column + 1; c < matrix.Columns; c++)
             {
                 matrix[r, c] -= factor * matrix[row, c];
             }
