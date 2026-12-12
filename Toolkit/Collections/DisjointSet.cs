@@ -2,16 +2,32 @@
 
 public class DisjointSet<T> where T : IEquatable<T>
 {
-    private readonly Dictionary<T, HashSet<T>> _partitions = new();
+    private readonly Dictionary<T, HashSet<T>> _partitions;
 
     public DisjointSet()
     {
+        _partitions = new Dictionary<T, HashSet<T>>();
     }
 
-    public DisjointSet(IEnumerable<T> collection)
+    public DisjointSet(int capacity)
+    {
+        _partitions = new Dictionary<T, HashSet<T>>(capacity);
+    }
+
+    public DisjointSet(IEnumerable<T> items) : this()
+    {
+        foreach (var item in items)
+        {
+            MakeSet(item);
+        }
+    }
+
+    public DisjointSet(ICollection<T> collection) : this(collection.Count)
     {
         foreach (var item in collection)
+        {
             MakeSet(item);
+        }
     }
 
     public int ElementCount => _partitions.Count;
@@ -23,6 +39,11 @@ public class DisjointSet<T> where T : IEquatable<T>
     {
         _partitions[item] = [item];
         PartitionCount++;
+    }
+
+    public HashSet<T> Find(T item)
+    {
+        return _partitions[item];
     }
 
     public bool Union(T a, T b)
